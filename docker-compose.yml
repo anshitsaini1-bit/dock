@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+
+  dockermongo:
+    image: mongo:7
+    container_name: dockermongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  springapp:
+    build: .
+    container_name: springapp
+    ports:
+      - "7777:8080"
+    depends_on:
+      - dockermongo
+
+volumes:
+  mongo_data:
+  
